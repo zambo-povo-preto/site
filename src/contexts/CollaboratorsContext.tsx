@@ -11,7 +11,7 @@ import {
   useState,
 } from "react";
 
-const STORAGE_KEY = "zambo_admin_collaborators";
+const STORAGE_KEY = "zambo_admin_collaborators_v2";
 
 interface CollaboratorsContextType {
   collaborators: Collaborator[];

@@ -5,7 +5,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { useCollaborators } from "@/contexts/CollaboratorsContext";
 import type { Collaborator, SocialPlatform } from "@/types/collaborator";
 import Link from "next/link";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 
 // Ícones das redes sociais
 function SocialIcon({
@@ -119,18 +119,34 @@ function SocialIcon({
   }
 }
 
-function CollaboratorCard({ collaborator }: { collaborator: Collaborator }) {
+function CollaboratorCard({
+  collaborator,
+  onSelect,
+}: {
+  collaborator: Collaborator;
+  onSelect: (collaborator: Collaborator) => void;
+}) {
   const { name, role, photo, bio, accentColor = "#f8ba01", social } =
     collaborator;
 
   return (
     <article
-      className="group relative flex flex-col justify-between overflow-hidden rounded-[4px] transition-all duration-300 hover:-translate-y-1"
+      role="button"
+      tabIndex={0}
+      onClick={() => onSelect(collaborator)}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect(collaborator);
+        }
+      }}
+      className="group relative flex flex-col justify-between overflow-hidden rounded-[4px] transition-all duration-300 hover:-translate-y-1 cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#f8ba01]"
       style={{
         background: "#faf4e8",
         border: "2.5px solid #121212",
         boxShadow: "4px 4px 0px #121212",
       }}
+      aria-label={`Visualizar detalhes de ${name}`}
     >
       {/* Faixa superior Pan-Africana personalizada por colaborador */}
       <div
@@ -216,6 +232,7 @@ function CollaboratorCard({ collaborator }: { collaborator: Collaborator }) {
           href={social.url}
           target="_blank"
           rel="noopener noreferrer"
+          onClick={(e) => e.stopPropagation()}
           className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-[4px] uppercase transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1"
           style={{
             fontFamily: "'Anton', sans-serif",
@@ -258,6 +275,19 @@ function CollaboratorCard({ collaborator }: { collaborator: Collaborator }) {
 export function CollaboratorsSection() {
   const { collaborators } = useCollaborators();
   const [searchQuery, setSearchQuery] = useState<string>("");
+  const [selectedCollaborator, setSelectedCollaborator] =
+    useState<Collaborator | null>(null);
+
+  useEffect(() => {
+    if (!selectedCollaborator) return;
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setSelectedCollaborator(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [selectedCollaborator]);
 
   const filteredCollaborators = useMemo(() => {
     const q = searchQuery.toLowerCase().trim();
@@ -394,7 +424,11 @@ export function CollaboratorsSection() {
           {filteredCollaborators.length > 0 ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 sm:gap-8">
               {filteredCollaborators.map((collab) => (
-                <CollaboratorCard key={collab.id} collaborator={collab} />
+                <CollaboratorCard
+                  key={collab.id}
+                  collaborator={collab}
+                  onSelect={setSelectedCollaborator}
+                />
               ))}
             </div>
           ) : (
@@ -485,6 +519,134 @@ export function CollaboratorsSection() {
           </Link>
         </div>
       </section>
+      {/* ── Modal de visualização ampliada do colaborador ── */}
+      {selectedCollaborator && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4 sm:p-6"
+          onClick={() => setSelectedCollaborator(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="collaborator-modal-name"
+        >
+          <div
+            className="relative w-full max-w-[540px] max-h-[90vh] overflow-y-auto rounded-[6px] flex flex-col"
+            style={{
+              background: "#faf4e8",
+              border: "3px solid #121212",
+              boxShadow: "8px 8px 0px #121212",
+            }}
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Faixa superior Pan-Africana */}
+            <div
+              className="w-full h-2.5 shrink-0"
+              style={{
+                background: selectedCollaborator.accentColor || "#f8ba01",
+              }}
+            />
+
+            {/* Botão Fechar */}
+            <button
+              type="button"
+              onClick={() => setSelectedCollaborator(null)}
+              className="absolute top-5 right-4 w-9 h-9 rounded-[4px] bg-white border-2 border-[#121212] shadow-[2px_2px_0px_#121212] flex items-center justify-center font-bold text-base text-[#121212] hover:bg-[#f8ba01] transition-colors cursor-pointer"
+              aria-label="Fechar visualização"
+            >
+              ✕
+            </button>
+
+            <div className="flex flex-col items-center text-center p-7 sm:p-10 gap-4">
+              {/* Foto ampliada */}
+              <div
+                className="w-40 h-40 sm:w-52 sm:h-52 rounded-full overflow-hidden p-1.5 bg-white shrink-0"
+                style={{
+                  border: "3.5px solid #121212",
+                  boxShadow: "4px 4px 0px #121212",
+                }}
+              >
+                <div className="w-full h-full rounded-full overflow-hidden relative">
+                  <ImageWithFallback
+                    src={selectedCollaborator.photo}
+                    alt={`Foto de ${selectedCollaborator.name}`}
+                    className="w-full h-full object-cover object-top"
+                  />
+                </div>
+              </div>
+
+              {/* Nome e Cargo */}
+              <div className="flex flex-col items-center gap-1.5 mt-1">
+                <h2
+                  id="collaborator-modal-name"
+                  className="uppercase tracking-tight text-[#121212]"
+                  style={{
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "clamp(28px, 4vw, 36px)",
+                    lineHeight: 1.1,
+                    letterSpacing: "0.5px",
+                  }}
+                >
+                  {selectedCollaborator.name}
+                </h2>
+                <span
+                  className="font-extrabold uppercase tracking-wider text-xs sm:text-sm"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    color:
+                      (selectedCollaborator.accentColor || "#f8ba01") ===
+                      "#f8ba01"
+                        ? "#b27700"
+                        : selectedCollaborator.accentColor,
+                  }}
+                >
+                  {selectedCollaborator.role}
+                </span>
+              </div>
+
+              {/* Bio completa */}
+              {selectedCollaborator.bio && (
+                <p
+                  className="text-sm sm:text-base leading-relaxed text-[#463e37] max-w-[440px]"
+                  style={{
+                    fontFamily: "'Inter', sans-serif",
+                    fontWeight: 500,
+                  }}
+                >
+                  {selectedCollaborator.bio}
+                </p>
+              )}
+
+              {/* Link social */}
+              {selectedCollaborator.social?.url && (
+                <a
+                  href={selectedCollaborator.social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 w-full sm:w-auto min-w-[240px] flex items-center justify-center gap-2.5 py-3 px-6 rounded-[4px] uppercase transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5"
+                  style={{
+                    fontFamily: "'Anton', sans-serif",
+                    fontSize: "15px",
+                    letterSpacing: "0.5px",
+                    background: "#f8ba01",
+                    color: "#121212",
+                    border: "2.5px solid #121212",
+                    boxShadow: "3px 3px 0px #121212",
+                  }}
+                >
+                  <SocialIcon
+                    platform={selectedCollaborator.social.platform}
+                    className="w-4 h-4 shrink-0"
+                  />
+                  <span>
+                    {selectedCollaborator.social.handle ||
+                      selectedCollaborator.social.customLabel ||
+                      selectedCollaborator.social.platform}
+                  </span>
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </main>
   );
 }
