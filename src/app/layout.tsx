@@ -1,6 +1,7 @@
 import { AdminAuthProvider } from "@/contexts/AdminAuthContext";
 import { CollaboratorsProvider } from "@/contexts/CollaboratorsContext";
 import { DocumentsProvider } from "@/contexts/DocumentsContext";
+import { GalleryProvider } from "@/contexts/GalleryContext";
 import type { Metadata } from "next";
 import { Anton, Inter } from "next/font/google";
 
@@ -37,7 +38,9 @@ export default function RootLayout({
       >
         <AdminAuthProvider>
           <DocumentsProvider>
-            <CollaboratorsProvider>{children}</CollaboratorsProvider>
+            <CollaboratorsProvider>
+              <GalleryProvider>{children}</GalleryProvider>
+            </CollaboratorsProvider>
           </DocumentsProvider>
         </AdminAuthProvider>
       </body>

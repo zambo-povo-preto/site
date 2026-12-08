@@ -2,7 +2,7 @@
 
 import { ArrowIcon } from "@/components/icons/ArrowIcon";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { galleryItems } from "@/data/gallery";
+import { useGallery } from "@/contexts/GalleryContext";
 import type { GalleryItem } from "@/types/gallery";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
@@ -20,6 +20,7 @@ function GalleryCard({
     image,
     date,
     location,
+    externalUrl,
     accentColor = "#f8ba01",
   } = item;
 
@@ -136,48 +137,86 @@ function GalleryCard({
         </p>
       </div>
 
-      {/* Botão inferior para abrir o modal */}
+      {/* Botão inferior: link externo (Drive/álbum) se houver, ou ampliar */}
       <div className="p-5 pt-0 w-full mt-auto">
-        <button
-          type="button"
-          onClick={() => onSelect(item)}
-          className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-[4px] uppercase cursor-pointer transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1"
-          style={{
-            fontFamily: "'Anton', sans-serif",
-            fontSize: "14px",
-            letterSpacing: "0.5px",
-            background: "#f8ba01",
-            color: "#121212",
-            border: "2px solid #121212",
-            boxShadow: "2.5px 2.5px 0px #121212",
-          }}
-        >
-          <span>AMPLIAR REGISTRO</span>
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="shrink-0 transition-transform group-hover:scale-110"
-            role="img"
-            aria-label="Ampliar imagem"
+        {externalUrl ? (
+          <a
+            href={externalUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-[4px] uppercase cursor-pointer transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1"
+            style={{
+              fontFamily: "'Anton', sans-serif",
+              fontSize: "14px",
+              letterSpacing: "0.5px",
+              background: "#f8ba01",
+              color: "#121212",
+              border: "2px solid #121212",
+              boxShadow: "2.5px 2.5px 0px #121212",
+            }}
           >
-            <polyline points="15 3 21 3 21 9" />
-            <polyline points="9 21 3 21 3 15" />
-            <line x1="21" y1="3" x2="14" y2="10" />
-            <line x1="3" y1="21" x2="10" y2="14" />
-          </svg>
-        </button>
+            <span>ABRIR ÁLBUM</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0 transition-transform group-hover:translate-x-0.5"
+              role="img"
+              aria-label="Abrir link externo"
+            >
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+              <polyline points="15 3 21 3 21 9" />
+              <line x1="10" y1="14" x2="21" y2="3" />
+            </svg>
+          </a>
+        ) : (
+          <button
+            type="button"
+            onClick={() => onSelect(item)}
+            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-[4px] uppercase cursor-pointer transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5 active:translate-x-1 active:translate-y-1"
+            style={{
+              fontFamily: "'Anton', sans-serif",
+              fontSize: "14px",
+              letterSpacing: "0.5px",
+              background: "#f8ba01",
+              color: "#121212",
+              border: "2px solid #121212",
+              boxShadow: "2.5px 2.5px 0px #121212",
+            }}
+          >
+            <span>AMPLIAR REGISTRO</span>
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="shrink-0 transition-transform group-hover:scale-110"
+              role="img"
+              aria-label="Ampliar imagem"
+            >
+              <polyline points="15 3 21 3 21 9" />
+              <polyline points="9 21 3 21 3 15" />
+              <line x1="21" y1="3" x2="14" y2="10" />
+              <line x1="3" y1="21" x2="10" y2="14" />
+            </svg>
+          </button>
+        )}
       </div>
     </article>
   );
 }
 
 export function GallerySection() {
+  const { items: galleryItems } = useGallery();
   const [searchQuery, setSearchQuery] = useState<string>("");
   const [selectedItem, setSelectedItem] = useState<GalleryItem | null>(null);
 
@@ -193,7 +232,7 @@ export function GallerySection() {
         (item.location && item.location.toLowerCase().includes(q))
       );
     });
-  }, [searchQuery]);
+  }, [galleryItems, searchQuery]);
 
   // Fechar modal com ESC e travar scroll do body quando aberto
   useEffect(() => {
@@ -538,6 +577,44 @@ export function GallerySection() {
               >
                 {selectedItem.description}
               </p>
+              {selectedItem.externalUrl && (
+                <div className="mt-4">
+                  <a
+                    href={selectedItem.externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center gap-2 py-2.5 px-5 rounded-[4px] uppercase transition-all duration-200 hover:translate-x-0.5 hover:translate-y-0.5"
+                    style={{
+                      fontFamily: "'Anton', sans-serif",
+                      fontSize: "14px",
+                      letterSpacing: "0.5px",
+                      background: "#f8ba01",
+                      color: "#121212",
+                      border: "2px solid #121212",
+                      boxShadow: "2.5px 2.5px 0px #121212",
+                    }}
+                  >
+                    <span>ABRIR ÁLBUM COMPLETO</span>
+                    <svg
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="shrink-0"
+                      role="img"
+                      aria-label="Abrir link externo"
+                    >
+                      <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
+                      <polyline points="15 3 21 3 21 9" />
+                      <line x1="10" y1="14" x2="21" y2="3" />
+                    </svg>
+                  </a>
+                </div>
+              )}
             </div>
           </div>
         </div>

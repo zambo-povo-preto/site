@@ -125,6 +125,38 @@ export const adminNavigationConfig: SidebarConfig = [
     ],
   },
   {
+    id: "galeria-section",
+    title: "GALERIA",
+    items: [
+      {
+        id: "galeria-gerenciar",
+        label: "Galeria",
+        icon: GalleryNavIcon,
+        isPlanned: false,
+        defaultExpanded: true,
+        isActive: (pathname: string) => pathname.startsWith("/admin/galeria"),
+        children: [
+          {
+            id: "galeria-todos",
+            label: "Todos os registros",
+            route: "/admin/galeria",
+            icon: FolderNavIcon,
+            isPlanned: false,
+            isActive: (pathname: string) => pathname === "/admin/galeria",
+          },
+          {
+            id: "galeria-novo",
+            label: "Novo registro",
+            route: "/admin/galeria/novo",
+            icon: DocumentNavIcon,
+            isPlanned: false,
+            isActive: (pathname: string) => pathname === "/admin/galeria/novo",
+          },
+        ],
+      },
+    ],
+  },
+  {
     id: "colaboradores-section",
     title: "COLABORADORES",
     items: [

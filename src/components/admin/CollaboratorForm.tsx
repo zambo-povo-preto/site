@@ -127,7 +127,7 @@ export function CollaboratorForm({ initialCollaborator }: CollaboratorFormProps)
     }
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setErrorMsg("");
 
@@ -158,7 +158,7 @@ export function CollaboratorForm({ initialCollaborator }: CollaboratorFormProps)
 
     try {
       if (isEditing && initialCollaborator) {
-        updateCollaborator(initialCollaborator.id, {
+        await updateCollaborator(initialCollaborator.id, {
           name: name.trim().toUpperCase(),
           role: role.trim().toUpperCase(),
           photo: photo.trim(),
@@ -168,7 +168,7 @@ export function CollaboratorForm({ initialCollaborator }: CollaboratorFormProps)
         });
         setSuccessMsg("Colaborador atualizado com sucesso!");
       } else {
-        addCollaborator({
+        await addCollaborator({
           name: name.trim().toUpperCase(),
           role: role.trim().toUpperCase(),
           photo: photo.trim(),

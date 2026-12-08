@@ -18,7 +18,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 
 export function CollaboratorsManagementView() {
-  const { collaborators, loading, deleteCollaborator, resetToDefaults } =
+  const { collaborators, loading, deleteCollaborator, refreshCollaborators } =
     useCollaborators();
 
   const [search, setSearch] = useState("");
@@ -41,9 +41,9 @@ export function CollaboratorsManagementView() {
     });
   }, [collaborators, search, accentFilter]);
 
-  const handleDeleteConfirm = () => {
+  const handleDeleteConfirm = async () => {
     if (deleteTarget) {
-      deleteCollaborator(deleteTarget.id);
+      await deleteCollaborator(deleteTarget.id);
       setDeleteTarget(null);
     }
   };
@@ -136,17 +136,9 @@ export function CollaboratorsManagementView() {
             </div>
             <button
               type="button"
-              onClick={() => {
-                if (
-                  confirm(
-                    "Deseja restaurar a lista para os colaboradores padrão do sistema?",
-                  )
-                ) {
-                  resetToDefaults();
-                }
-              }}
-              title="Restaurar dados padrão"
-              className="p-2 rounded-lg bg-[#FAF7F0] border border-[#E2DDD3] text-[#756F67] hover:text-[#121212] transition-colors"
+              onClick={() => void refreshCollaborators()}
+              title="Recarregar colaboradores da API"
+              className="p-2 rounded-lg bg-[#FAF7F0] border border-[#E2DDD3] text-[#756F67] hover:text-[#121212] transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
             </button>

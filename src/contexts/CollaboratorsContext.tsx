@@ -1,7 +1,8 @@
 "use client";
 
 import { collaborators as defaultCollaborators } from "@/data/collaborators";
-import type { Collaborator } from "@/types/collaborator";
+import { apiFetch } from "@/lib/api";
+import type { Collaborator, SocialPlatform } from "@/types/collaborator";
 import {
   type ReactNode,
   createContext,
@@ -11,16 +12,71 @@ import {
   useState,
 } from "react";
 
-const STORAGE_KEY = "zambo_admin_collaborators_v2";
+interface ApiCollaborator {
+  id: string;
+  name: string;
+  role: string;
+  description: string | null;
+  photoUrl: string | null;
+  socialLink: string | null;
+  socialLabel: string | null;
+  active: boolean;
+}
+
+function inferPlatform(url: string): SocialPlatform {
+  const lower = url.toLowerCase();
+  if (lower.includes("instagram.com")) return "instagram";
+  if (lower.includes("linkedin.com")) return "linkedin";
+  if (lower.includes("github.com")) return "github";
+  if (lower.includes("twitter.com") || lower.includes("x.com")) return "twitter";
+  if (lower.includes("youtube.com")) return "youtube";
+  if (lower.includes("behance.net")) return "behance";
+  return "website";
+}
+
+function mapApiToCollaborator(api: ApiCollaborator): Collaborator {
+  const url = api.socialLink || "";
+  return {
+    id: api.id,
+    name: api.name,
+    role: api.role,
+    photo: api.photoUrl || "",
+    bio: api.description || undefined,
+    accentColor: "#f8ba01",
+    social: {
+      platform: inferPlatform(url),
+      url,
+      handle: api.socialLabel || undefined,
+    },
+  };
+}
+
+function mapCollaboratorToApi(collab: Partial<Omit<Collaborator, "id">>) {
+  return {
+    ...(collab.name !== undefined && { name: collab.name }),
+    ...(collab.role !== undefined && { role: collab.role }),
+    ...(collab.bio !== undefined && { description: collab.bio ?? null }),
+    ...(collab.photo !== undefined && { photoUrl: collab.photo ?? null }),
+    ...(collab.social?.url !== undefined && { socialLink: collab.social.url }),
+    ...(collab.social?.handle !== undefined && {
+      socialLabel: collab.social.handle ?? null,
+    }),
+  };
+}
 
 interface CollaboratorsContextType {
   collaborators: Collaborator[];
   loading: boolean;
-  addCollaborator: (collaborator: Omit<Collaborator, "id">) => Collaborator;
-  updateCollaborator: (id: string, collaborator: Partial<Collaborator>) => void;
-  deleteCollaborator: (id: string) => void;
+  addCollaborator: (
+    collaborator: Omit<Collaborator, "id">,
+  ) => Promise<Collaborator>;
+  updateCollaborator: (
+    id: string,
+    collaborator: Partial<Collaborator>,
+  ) => Promise<void>;
+  deleteCollaborator: (id: string) => Promise<void>;
   getCollaborator: (id: string) => Collaborator | undefined;
-  resetToDefaults: () => void;
+  refreshCollaborators: () => Promise<void>;
 }
 
 const CollaboratorsContext = createContext<CollaboratorsContextType | null>(
@@ -28,21 +84,20 @@ const CollaboratorsContext = createContext<CollaboratorsContextType | null>(
 );
 
 export function CollaboratorsProvider({ children }: { children: ReactNode }) {
-  const [collaborators, setCollaborators] = useState<Collaborator[]>([]);
+  const [collaborators, setCollaborators] =
+    useState<Collaborator[]>(defaultCollaborators);
   const [loading, setLoading] = useState(true);
 
-  // Inicializa do localStorage ou usa dados padrão
-  useEffect(() => {
+  const refreshCollaborators = useCallback(async () => {
+    setLoading(true);
     try {
-      const stored = localStorage.getItem(STORAGE_KEY);
-      if (stored) {
-        setCollaborators(JSON.parse(stored));
+      const data = await apiFetch<{ collaborators: ApiCollaborator[] }>(
+        "/collaborators",
+      );
+      if (Array.isArray(data.collaborators) && data.collaborators.length > 0) {
+        setCollaborators(data.collaborators.map(mapApiToCollaborator));
       } else {
         setCollaborators(defaultCollaborators);
-        localStorage.setItem(
-          STORAGE_KEY,
-          JSON.stringify(defaultCollaborators),
-        );
       }
     } catch {
       setCollaborators(defaultCollaborators);
@@ -51,60 +106,54 @@ export function CollaboratorsProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
-  // Salva no localStorage quando colaboradores mudarem
-  const persist = (items: Collaborator[]) => {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-    } catch {
-      // Ignora erro de cota de storage
-    }
-  };
+  useEffect(() => {
+    void refreshCollaborators();
+  }, [refreshCollaborators]);
 
   const addCollaborator = useCallback(
-    (collaborator: Omit<Collaborator, "id">): Collaborator => {
-      const slug = collaborator.name
-        .toLowerCase()
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/(^-|-$)+/g, "");
-
-      const id = `${slug || "colaborador"}-${Date.now().toString(36)}`;
-      const newCollaborator: Collaborator = {
-        ...collaborator,
-        id,
-      };
+    async (collaborator: Omit<Collaborator, "id">): Promise<Collaborator> => {
+      const data = await apiFetch<{ collaborator: ApiCollaborator }>(
+        "/collaborators",
+        {
+          method: "POST",
+          body: JSON.stringify(mapCollaboratorToApi(collaborator)),
+        },
+      );
+      const created = mapApiToCollaborator(data.collaborator);
 
       setCollaborators((prev) => {
-        const next = [newCollaborator, ...prev];
-        persist(next);
-        return next;
+        const hasOnlyDefaults = prev.every((p) =>
+          defaultCollaborators.some((d) => d.id === p.id),
+        );
+        return hasOnlyDefaults ? [created] : [created, ...prev];
       });
 
-      return newCollaborator;
+      return created;
     },
     [],
   );
 
   const updateCollaborator = useCallback(
-    (id: string, patch: Partial<Collaborator>) => {
-      setCollaborators((prev) => {
-        const next = prev.map((item) =>
-          item.id === id ? { ...item, ...patch } : item,
-        );
-        persist(next);
-        return next;
-      });
+    async (id: string, patch: Partial<Collaborator>) => {
+      const data = await apiFetch<{ collaborator: ApiCollaborator }>(
+        `/collaborators/${id}`,
+        {
+          method: "PATCH",
+          body: JSON.stringify(mapCollaboratorToApi(patch)),
+        },
+      );
+      const updated = mapApiToCollaborator(data.collaborator);
+
+      setCollaborators((prev) =>
+        prev.map((item) => (item.id === id ? updated : item)),
+      );
     },
     [],
   );
 
-  const deleteCollaborator = useCallback((id: string) => {
-    setCollaborators((prev) => {
-      const next = prev.filter((item) => item.id !== id);
-      persist(next);
-      return next;
-    });
+  const deleteCollaborator = useCallback(async (id: string) => {
+    await apiFetch(`/collaborators/${id}`, { method: "DELETE" });
+    setCollaborators((prev) => prev.filter((item) => item.id !== id));
   }, []);
 
   const getCollaborator = useCallback(
@@ -113,11 +162,6 @@ export function CollaboratorsProvider({ children }: { children: ReactNode }) {
     },
     [collaborators],
   );
-
-  const resetToDefaults = useCallback(() => {
-    setCollaborators(defaultCollaborators);
-    persist(defaultCollaborators);
-  }, []);
 
   return (
     <CollaboratorsContext.Provider
@@ -128,7 +172,7 @@ export function CollaboratorsProvider({ children }: { children: ReactNode }) {
         updateCollaborator,
         deleteCollaborator,
         getCollaborator,
-        resetToDefaults,
+        refreshCollaborators,
       }}
     >
       {children}
@@ -145,4 +189,3 @@ export function useCollaborators() {
   }
   return context;
 }
-
