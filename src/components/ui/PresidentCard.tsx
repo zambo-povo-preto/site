@@ -1,11 +1,16 @@
 import { president } from "@/data/members";
+import type { President } from "@/types/member";
 import { ImageWithFallback } from "./ImageWithFallback";
 
-export function PresidentCard() {
+export function PresidentCard({ member = president }: { member?: President }) {
   return (
     <div
-      className="relative overflow-hidden rounded-[4px] flex flex-col"
-      style={{ border: "3px solid #121212", minHeight: 420 }}
+      className="relative overflow-hidden rounded-[4px] flex flex-col h-full"
+      style={{
+        border: "3px solid #121212",
+        boxShadow: "5px 5px 0px #121212",
+        minHeight: 400,
+      }}
     >
       {/* Badge */}
       <div
@@ -21,15 +26,15 @@ export function PresidentCard() {
             color: "#121212",
           }}
         >
-          {president.role}
+          {member.role}
         </span>
       </div>
 
       {/* Photo half */}
-      <div className="relative w-full overflow-hidden" style={{ height: 260 }}>
+      <div className="relative w-full overflow-hidden h-[220px] sm:h-[240px]">
         <ImageWithFallback
-          src={president.photo}
-          alt={president.name}
+          src={member.photo}
+          alt={member.name}
           className="absolute inset-0 w-full h-full object-cover object-top"
         />
         {/* Gradient overlay bottom */}
@@ -69,7 +74,7 @@ export function PresidentCard() {
             letterSpacing: "0.5px",
           }}
         >
-          {president.name}
+          {member.name}
         </h3>
         <p
           style={{
@@ -80,26 +85,28 @@ export function PresidentCard() {
             color: "#c9b89a",
           }}
         >
-          {president.bio}
+          {member.bio}
         </p>
         {/* Quote */}
-        <blockquote
-          className="pl-4 mt-auto"
-          style={{ borderLeft: "3px solid #f8ba01" }}
-        >
-          <p
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontStyle: "italic",
-              fontWeight: 500,
-              fontSize: 14,
-              lineHeight: "22px",
-              color: "#f2e3b9",
-            }}
+        {member.quote && (
+          <blockquote
+            className="pl-4 mt-auto"
+            style={{ borderLeft: "3px solid #f8ba01" }}
           >
-            "{president.quote}"
-          </p>
-        </blockquote>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontStyle: "italic",
+                fontWeight: 500,
+                fontSize: 14,
+                lineHeight: "22px",
+                color: "#f2e3b9",
+              }}
+            >
+              "{member.quote}"
+            </p>
+          </blockquote>
+        )}
       </div>
     </div>
   );

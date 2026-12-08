@@ -8,6 +8,8 @@ export const president: President = {
   quote: "A cultura negra é memória, resistência e futuro.",
 };
 
+export const responsibles: President[] = [president];
+
 export const boardMembers: BoardMember[] = [
   {
     name: "JOÃO PAULO SILVA",

@@ -1,5 +1,6 @@
+import { ResponsiblesCarousel } from "@/components/sections/home/ResponsiblesCarousel";
 import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
-import { PresidentCard } from "@/components/ui/PresidentCard";
+import { responsibles } from "@/data/members";
 import { categoryCards, institutionalPartners } from "@/data/supporters";
 import svgPaths from "@/imports/Group36/svg-hkzbekptio";
 
@@ -108,67 +109,24 @@ function PartnerLogo({ name, sub }: { name: string; sub?: string }) {
 export function SupportersSection() {
   return (
     <section className="w-full">
-      {/* ── Top block: header + photo ── */}
+      {/* ── Top block: Responsáveis pela Zambô ── */}
       <div className="max-w-[1370px] mx-auto px-6 lg:px-[80px] pt-20 pb-12">
-        <div className="flex flex-col lg:flex-row gap-10 items-start justify-between">
-          {/* Left: headline */}
-          <div>
-            <div className="flex flex-col gap-6 flex-1">
-              {/* Heading */}
-              <h2
-                className="uppercase"
-                style={{
-                  fontFamily: "'Anton', sans-serif",
-                  fontSize: "clamp(40px, 5.5vw, 72px)",
-                  lineHeight: 1,
-                  color: "#121212",
-                  letterSpacing: "1px",
-                }}
-              >
-                QUEM CAMINHA
-                <br />
-                COM A ZAMBÔ,
-                <br />
-                <span style={{ color: "#dd341f" }}>FORTALECE.</span>
-              </h2>
-            </div>
+        <div className="flex flex-col items-center gap-10">
+          <h2
+            className="uppercase text-center"
+            style={{
+              fontFamily: "'Anton', sans-serif",
+              fontSize: "clamp(38px, 5.2vw, 68px)",
+              lineHeight: 1,
+              color: "#121212",
+              letterSpacing: "1px",
+            }}
+          >
+            RESPONSÁVEIS PELA{" "}
+            <span style={{ color: "#dd341f" }}>ZAMBÔ</span>
+          </h2>
 
-            {/* Center: description */}
-            <div
-              className="flex flex-col gap-5 flex-1"
-              style={{ paddingTop: 8 }}
-            >
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontWeight: 500,
-                  fontSize: 16,
-                  lineHeight: "26px",
-                  color: "#3a342f",
-                  maxWidth: 600,
-                }}
-              >
-                A Zambô existe graças às parcerias que acreditam na cultura como
-                ferramenta de transformação e na força dos territórios.
-              </p>
-              <p
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontWeight: 500,
-                  fontSize: 16,
-                  lineHeight: "26px",
-                  color: "#3a342f",
-                }}
-              >
-                Juntos, seguimos promovendo arte, educação, identidade e justiça
-                social.
-              </p>
-            </div>
-          </div>
-
-          <div className="max-w-[400px]">
-            <PresidentCard />
-          </div>
+          <ResponsiblesCarousel members={responsibles} />
         </div>
       </div>
 
