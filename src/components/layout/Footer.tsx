@@ -25,7 +25,7 @@ export function Footer() {
         <div className="flex-1" style={{ background: "#1a7d3c" }} />
       </div>
 
-      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-[80px] py-12 flex flex-col gap-10">
+      <div className="w-full max-w-[1380px] mx-auto px-6 lg:px-[80px] py-16 flex flex-col gap-14">
         {/* Top row */}
         <div className="flex flex-col md:flex-row gap-10 justify-between">
           {/* Brand */}
@@ -71,33 +71,35 @@ export function Footer() {
             >
               NAVEGAÇÃO
             </span>
-            {links.map((l) => {
-              const active = pathname === l.to;
-              return (
-                <Link
-                  key={l.label}
-                  href={l.to}
-                  className={`uppercase transition-all duration-300 ease-in-out ${
-                    active
-                      ? "text-[#c87d00]"
-                      : "text-[#3a342f] hover:text-[#c87d00]"
-                  }`}
-                  style={{
-                    fontFamily: "'Inter', sans-serif",
-                    fontWeight: 800,
-                    fontSize: 13.5,
-                    letterSpacing: "0.5px",
-                    textDecoration: "none",
-                  }}
-                >
-                  {l.label}
-                </Link>
-              );
-            })}
+            <div className="grid grid-cols-2 gap-x-10 gap-y-4">
+              {links.map((l) => {
+                const active = pathname === l.to;
+                return (
+                  <Link
+                    key={l.label}
+                    href={l.to}
+                    className={`uppercase transition-all duration-300 ease-in-out ${
+                      active
+                        ? "text-[#c87d00]"
+                        : "text-[#3a342f] hover:text-[#c87d00]"
+                    }`}
+                    style={{
+                      fontFamily: "'Inter', sans-serif",
+                      fontWeight: 800,
+                      fontSize: 13.5,
+                      letterSpacing: "0.5px",
+                      textDecoration: "none",
+                    }}
+                  >
+                    {l.label}
+                  </Link>
+                );
+              })}
+            </div>
           </div>
 
           {/* Contact */}
-          <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-4">
             <span
               style={{
                 fontFamily: "'Inter', sans-serif",
@@ -124,6 +126,29 @@ export function Footer() {
             >
               Instagram
             </a>
+            <Link
+              href="/contato"
+              className="text-[#3a342f] hover:text-[#c87d00] transition-all duration-300 ease-in-out uppercase"
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 800,
+                fontSize: 13.5,
+                letterSpacing: "0.5px",
+                textDecoration: "none",
+              }}
+            >
+              Fale Conosco
+            </Link>
+            <span
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontWeight: 500,
+                fontSize: 13,
+                color: "#6b5e55",
+              }}
+            >
+              Caraguatatuba — SP
+            </span>
           </div>
         </div>
 

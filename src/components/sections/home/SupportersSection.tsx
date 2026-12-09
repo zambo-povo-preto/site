@@ -68,20 +68,17 @@ function CategoryCard({
   );
 }
 
-/** Logo placeholder para parceiros institucionais */
+/** Logo para parceiros institucionais */
 function PartnerLogo({ name, sub }: { name: string; sub?: string }) {
   return (
-    <div
-      className="flex flex-col items-center justify-center text-center px-4 py-6 flex-1 min-w-0"
-      style={{ borderRight: "1px solid rgba(107,94,85,0.2)" }}
-    >
+    <div className="flex flex-col items-center justify-center text-center w-full">
       <span
         style={{
           fontFamily: "'Anton', sans-serif",
-          fontSize: "clamp(11px, 1.2vw, 15px)",
+          fontSize: "clamp(13px, 1.15vw, 15px)",
           lineHeight: 1.2,
           color: "#f1e5d1",
-          letterSpacing: "0.3px",
+          letterSpacing: "0.4px",
           whiteSpace: "pre-line",
         }}
       >
@@ -93,8 +90,8 @@ function PartnerLogo({ name, sub }: { name: string; sub?: string }) {
           style={{
             fontFamily: "'Inter', sans-serif",
             fontWeight: 500,
-            fontSize: "clamp(9px, 0.9vw, 11px)",
-            lineHeight: 1.3,
+            fontSize: "10.5px",
+            lineHeight: 1.35,
             color: "#9a8f86",
             whiteSpace: "pre-line",
           }}
@@ -166,7 +163,7 @@ export function SupportersSection() {
       >
         <div className="max-w-[1200px] mx-auto">
           <span
-            className="block mb-4"
+            className="block mb-4 text-center lg:text-left"
             style={{
               fontFamily: "'Inter', sans-serif",
               fontWeight: 800,
@@ -178,23 +175,31 @@ export function SupportersSection() {
             PARCEIROS INSTITUCIONAIS E PATROCINADORES
           </span>
 
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
-            {institutionalPartners.map((p) => (
+          {/* Linha 1: Instituições e Poder Público (6 itens) */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-y-4 lg:gap-y-0 lg:divide-x lg:divide-[#2e2a25]">
+            {institutionalPartners.slice(0, 6).map((p) => (
               <div
                 key={p.name}
-                className="
-                  h-28
-                  flex
-                  items-center
-                  justify-center
-                  border-b
-                  border-[#2a2825]
-                "
+                className="px-3 py-1.5 flex items-center justify-center"
               >
                 <PartnerLogo name={p.name} sub={p.sub} />
               </div>
             ))}
           </div>
+
+          {/* Linha 2: Pontos de Cultura, Coletivos e Territórios (3 itens) */}
+          {institutionalPartners.length > 6 && (
+            <div className="mt-4 pt-4 border-t border-[#2e2a25] grid grid-cols-1 sm:grid-cols-3 gap-y-4 sm:gap-y-0 sm:divide-x sm:divide-[#2e2a25]">
+              {institutionalPartners.slice(6).map((p) => (
+                <div
+                  key={p.name}
+                  className="px-4 py-1.5 flex items-center justify-center"
+                >
+                  <PartnerLogo name={p.name} sub={p.sub} />
+                </div>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
@@ -203,7 +208,7 @@ export function SupportersSection() {
         className="w-full px-6 lg:px-[80px] py-6"
         style={{ background: "#f8ba01", borderTop: "3px solid #121212" }}
       >
-        <div className="w-full max-w-[1280px] flex flex-col md:flex-row items-start lg:items-center gap-6]">
+        <div className="w-full max-w-[1200px] mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div className="flex flex-col md:flex-row items-baseline gap-3 flex-1">
             <span
               style={{
