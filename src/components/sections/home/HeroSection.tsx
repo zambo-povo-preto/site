@@ -147,10 +147,8 @@ export function HeroSection() {
                 CONHEÇA NOSSO TRABALHO
                 <ArrowRight />
               </Link>
-              <a
-                href="https://www.instagram.com/zambomnc/"
-                target="_blank"
-                rel="noopener noreferrer"
+              <Link
+                href="/contato"
                 className="flex items-center gap-3 bg-[#ebdbc3] uppercase rounded-[4px] px-5 py-4 h-14 border-3 border-black relative"
                 style={{
                   fontFamily: "'Anton', sans-serif",
@@ -162,7 +160,7 @@ export function HeroSection() {
               >
                 FALE CONOSCO
                 <DonateArrow />
-              </a>
+              </Link>
             </div>
           </div>
         </div>

@@ -1,10 +1,15 @@
 export function StatsSection() {
   const stats = [
     { value: "30+", label: "Anos de História", color: "#e22a1d", rotate: -2 },
-    { value: "3k+", label: "Vidas Impactadas", color: "#fdc700", rotate: 1 },
     {
-      value: "20+",
-      label: "Projetos Realizados",
+      value: "MILHARES",
+      label: "De Vidas Impactadas",
+      color: "#fdc700",
+      rotate: 1,
+    },
+    {
+      value: "DIVERSOS",
+      label: "Projetos e Oficinas Culturais",
       color: "#008236",
       rotate: -3,
     },
@@ -20,7 +25,7 @@ export function StatsSection() {
           {stats.map((stat) => (
             <div
               key={stat.label}
-              className="relative flex flex-col items-center bg-[#292724] px-6 py-12 md:py-16 rounded-[16px] shadow-2xl mt-6"
+              className="relative flex flex-col items-center justify-center bg-[#292724] px-6 py-12 md:py-16 rounded-[16px] shadow-2xl mt-6"
             >
               <div
                 className="absolute -top-3 left-1/2 w-24 h-7 shadow-[0px_2px_4px_rgba(0,0,0,0.5)] opacity-95"
@@ -36,7 +41,10 @@ export function StatsSection() {
                 style={{ fontFamily: "'Anton', sans-serif", color: "#f1e5d1" }}
               >
                 <span
-                  style={{ fontSize: "clamp(56px, 7vw, 72px)", lineHeight: 1 }}
+                  style={{
+                    fontSize: "clamp(42px, 4.8vw, 58px)",
+                    lineHeight: 1.05,
+                  }}
                 >
                   {stat.value}
                 </span>

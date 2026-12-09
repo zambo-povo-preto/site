@@ -21,6 +21,14 @@ const anton = Anton({
 export const metadata: Metadata = {
   title: "Zambô - Ponto de Cultura",
   description: "Ponto de Cultura Zambô do Movimento Negro em Caraguatatuba-SP.",
+  openGraph: {
+    title: "Zambô - Ponto de Cultura",
+    description:
+      "Ponto de Cultura Zambô do Movimento Negro em Caraguatatuba-SP.",
+    siteName: "Zambô - Ponto de Cultura",
+    locale: "pt_BR",
+    type: "website",
+  },
 };
 
 export default function RootLayout({

@@ -96,7 +96,9 @@ function GalleryCard({
             <span>
               {externalUrl.includes("drive.google")
                 ? "Álbum no Drive"
-                : "Álbum Externo"}
+                : externalUrl.includes("flickr.com")
+                  ? "Álbum no Flickr"
+                  : "Álbum Externo"}
             </span>
           </div>
         )}

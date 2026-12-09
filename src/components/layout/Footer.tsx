@@ -1,6 +1,7 @@
 "use client";
 
 import { LogoMark } from "@/components/icons/LogoMark";
+import { ScrollToTop } from "@/components/ui/ScrollToTop";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -209,6 +210,7 @@ export function Footer() {
           </Link>
         </div>
       </div>
+      <ScrollToTop />
     </footer>
   );
 }

@@ -310,11 +310,7 @@ export function ContactFormSection() {
               />
             </div>
 
-            <div className="flex flex-col md:flex-row items-center justify-between gap-6 mt-2 pt-2">
-              <span className="font-['Inter'] text-[13px] font-semibold text-[#6b5e55]">
-                Respondemos em até 2 dias úteis.
-              </span>
-
+            <div className="flex flex-col md:flex-row items-center justify-end gap-6 mt-2 pt-2">
               <button
                 type="submit"
                 className="w-full md:w-auto flex items-center justify-center gap-3 bg-[#f8ba01] hover:bg-[#ffffff] text-[#121212] border border-[#121212] rounded-[3px] px-8 py-3.5 uppercase font-['Anton'] text-[16px] tracking-wider transition-colors cursor-pointer"

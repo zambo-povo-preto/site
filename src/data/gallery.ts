@@ -3,13 +3,15 @@ import type { GalleryItem } from "@/types/gallery";
 export const galleryItems: GalleryItem[] = [
   {
     id: "kizomba-consciencia-negra",
-    title: "KIZOMBA DA CONSCIÊNCIA NEGRA",
+    title: "KIZOMBA - DIA DA CONSCIÊNCIA NEGRA",
     description:
-      "Celebração tradicional em Caraguatatuba com apresentações artísticas, música afro-brasileira e valorização das ancestralidades negras.",
-    image: "/img/teste17.jpg",
-    date: "Novembro 2024",
-    location: "Caraguatatuba — SP",
-    photographer: "Acervo Zambô",
+      "Registros da Kizomba - Dia da Consciência Negra, realizada de 20 a 22 de novembro de 2025 na Praça Diógenes Ribeiro de Lima, em Caraguatatuba.",
+    image: "/images/gallery/kizomba-consciencia-negra.jpg",
+    date: "20 a 22 de Novembro de 2025",
+    location: "Praça Diógenes Ribeiro de Lima — Caraguatatuba",
+    photographer: "Hugo Labanca e Gianni D'Angelo",
+    externalUrl:
+      "https://www.flickr.com/photos/prefeituracaraguatatuba/albums/72177720330545613/",
     accentColor: "#dd341f",
   },
   {

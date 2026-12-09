@@ -40,8 +40,9 @@ export function Navbar({ overlaid = false }: NavbarProps) {
 
   // Close mobile menu on route change
   useEffect(() => {
+    void pathname;
     setMobileMenuOpen(false);
-  }, []);
+  }, [pathname]);
 
   const navLinks = [
     { label: "INÍCIO", to: "/" },
@@ -119,10 +120,8 @@ export function Navbar({ overlaid = false }: NavbarProps) {
           </div>
 
           {/* Desktop CTA */}
-          <a
-            href="https://www.instagram.com/zambomnc/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contato"
             className="hidden md:flex items-center gap-2 px-3.5 py-1.5 h-9 lg:h-10 text-[14px] lg:text-[15px] transition-all duration-300 ease-in-out bg-[#f8ba01] uppercase rounded-[4px] hover:translate-x-0.5 hover:translate-y-0.5"
             style={{
               fontFamily: "'Anton', sans-serif",
@@ -133,7 +132,7 @@ export function Navbar({ overlaid = false }: NavbarProps) {
           >
             FALE CONOSCO
             <ArrowIcon size={18} color="#121212" />
-          </a>
+          </Link>
 
           {/* Mobile Hamburger / Close Toggle Button */}
           <button
@@ -248,10 +247,9 @@ export function Navbar({ overlaid = false }: NavbarProps) {
           </div>
 
           <div className="flex flex-col gap-4 pt-8">
-            <a
-              href="https://www.instagram.com/zambomnc/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/contato"
+              onClick={() => setMobileMenuOpen(false)}
               className="flex items-center justify-center gap-3 bg-[#f8ba01] uppercase rounded-[4px] px-5 py-4 w-full text-center"
               style={{
                 fontFamily: "'Anton', sans-serif",
@@ -263,7 +261,7 @@ export function Navbar({ overlaid = false }: NavbarProps) {
             >
               FALE CONOSCO
               <ArrowIcon size={24} color="#121212" />
-            </a>
+            </Link>
 
             <Link
               href="/admin/login"

@@ -3,6 +3,7 @@ import { ImageWithFallback } from "@/components/ui/ImageWithFallback";
 import { responsibles } from "@/data/members";
 import { categoryCards, institutionalPartners } from "@/data/supporters";
 import svgPaths from "@/imports/Group36/svg-hkzbekptio";
+import Link from "next/link";
 
 /** Card de categoria de apoiadores com foto e label na base */
 function CategoryCard({
@@ -234,10 +235,8 @@ export function SupportersSection() {
               Seja um parceiro da Zambô e ajude a transformar realidades.
             </span>
           </div>
-          <a
-            href="https://www.instagram.com/zambomnc/"
-            target="_blank"
-            rel="noopener noreferrer"
+          <Link
+            href="/contato"
             className="flex items-center gap-3 shrink-0 bg-[#121212] uppercase rounded-[4px] px-6 py-3"
             style={{
               fontFamily: "'Anton', sans-serif",
@@ -259,7 +258,7 @@ export function SupportersSection() {
             >
               <path d={svgPaths.p3e0d45f0} fill="#f8ba01" stroke="#f8ba01" />
             </svg>
-          </a>
+          </Link>
         </div>
       </div>
     </section>

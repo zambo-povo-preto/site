@@ -3,6 +3,7 @@
 import { StatsSection } from "@/components/sections/home/StatsSection";
 import { type Era, eras, timelineYears } from "@/data/historyEras";
 import svgPaths from "@/imports/Group36/svg-hkzbekptio";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
 // Componente auxiliar para os pontilhados nos cantos do card
@@ -209,61 +210,6 @@ function DonateArrow() {
   );
 }
 
-function ScrollToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const toggleVisibility = () => {
-      if (window.scrollY > 400) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    };
-
-    window.addEventListener("scroll", toggleVisibility);
-    return () => window.removeEventListener("scroll", toggleVisibility);
-  }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: "smooth",
-    });
-  };
-
-  return (
-    <button
-      type="button"
-      onClick={scrollToTop}
-      aria-label="Voltar ao topo"
-      className={`fixed bottom-8 right-8 z-[100] flex items-center justify-center w-12 h-12 md:w-14 md:h-14 bg-[#f8ba01] rounded-[4px] border-[2px] border-[#121212] transition-all duration-300 hover:-translate-y-2 ${
-        isVisible
-          ? "opacity-100 translate-y-0"
-          : "opacity-0 translate-y-10 pointer-events-none"
-      }`}
-      style={{
-        boxShadow: "4px 4px 0px rgba(18, 18, 18, 1)",
-      }}
-    >
-      <svg
-        width="28"
-        height="28"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="#121212"
-        strokeWidth="3"
-        strokeLinecap="square"
-        strokeLinejoin="miter"
-        role="img"
-        aria-label="Seta para cima"
-      >
-        <path d="M12 19V5M5 12l7-7 7 7" />
-      </svg>
-    </button>
-  );
-}
-
 function TimelineNavStateful() {
   const [activeYear, setActiveYear] = useState(timelineYears[0]);
 
@@ -404,22 +350,22 @@ export function HistoryDetailSection() {
           NOSSA HISTÓRIA É FEITA COM VOCÊ.{" "}
           <span style={{ color: "#f8ba01" }}>CONTINUE.</span>
         </p>
-        <button
-          type="button"
-          className="flex items-center gap-3 bg-[#f8ba01] uppercase rounded-[4px] px-8 py-4 mt-2"
+        <Link
+          href="/contato"
+          className="flex items-center gap-3 bg-[#f8ba01] hover:bg-[#ffd043] uppercase rounded-[4px] px-8 py-4 mt-2 hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
           style={{
             fontFamily: "'Anton', sans-serif",
             fontSize: 18,
             lineHeight: "24px",
             color: "#121212",
             boxShadow: "6px 6px 0px rgba(255,255,255,0.2)",
+            textDecoration: "none",
           }}
         >
           FAÇA PARTE
           <DonateArrow />
-        </button>
+        </Link>
       </div>
-      <ScrollToTop />
     </div>
   );
 }
