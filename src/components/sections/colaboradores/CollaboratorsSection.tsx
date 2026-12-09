@@ -305,12 +305,12 @@ export function CollaboratorsSection() {
   return (
     <main className="w-full bg-[#f0e3cd] text-[#121212] min-h-[calc(100vh-140px)]">
       {/* ── 1. Hero Header Institucional ── */}
-      <section className="relative w-full pt-16 pb-12 sm:pt-20 sm:pb-16 px-6 lg:px-[80px] border-b-2 border-[#121212]/15 bg-[#1D1B18]">
-        <div className="max-w-[1240px] mx-auto flex flex-col gap-6 ">
+      <section className="relative w-full pt-10 pb-8 sm:pt-12 sm:pb-10 px-6 lg:px-[80px] border-b-2 border-[#121212]/15 bg-[#1D1B18]">
+        <div className="max-w-[1240px] mx-auto flex flex-col gap-4">
           {/* Badge & Subtítulo */}
-          <div className="flex items-center gap-3 ">
+          <div className="flex items-center gap-3">
             <div
-              className="w-1.5 h-6 shrink-0"
+              className="w-1.5 h-5 shrink-0"
               style={{ background: "#f8ba01" }}
             />
             <span
@@ -322,31 +322,32 @@ export function CollaboratorsSection() {
           </div>
 
           {/* Título Principal */}
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 ">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
             <div>
               <h1
                 className="uppercase tracking-tight"
                 style={{
                   fontFamily: "'Anton', sans-serif",
-                  fontSize: "clamp(38px, 6vw, 76px)",
-                  lineHeight: 0.95,
-                  color: "#f8ba01",
+                  fontSize: "clamp(36px, 5.2vw, 64px)",
+                  lineHeight: 0.98,
+                  color: "#ffffff",
                   letterSpacing: "1px",
                 }}
               >
-                NOSSOS
-                <br />
-                <span style={{ color: "#f8ba01" }}>COLABORADORES</span>
+                NOSSOS{" "}
+                <span className="inline-block relative px-3 py-0.5 bg-[#f8ba01] text-[#121212] transform -rotate-1 shadow-sm">
+                  COLABORADORES
+                </span>
               </h1>
             </div>
 
             <p
-              className="text-[#D4C9B6] max-w-[560px]"
+              className="text-[#D4C9B6] max-w-[540px]"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
-                fontSize: "clamp(15px, 1.3vw, 17px)",
-                lineHeight: "26px",
+                fontSize: "clamp(14px, 1.2vw, 16px)",
+                lineHeight: "24px",
               }}
             >
               A força da Zambô nasce da união de pessoas dedicadas à causa da
@@ -358,9 +359,25 @@ export function CollaboratorsSection() {
         </div>
       </section>
 
-      {/* ── Pesquisa ── */}
-      <section className="sticky top-[60px] sm:top-[68px] z-30 w-full py-4 px-4 sm:px-6 lg:px-[80px] bg-[#ebdcc2] border-b-2 border-[#121212]/20 shadow-sm backdrop-blur-md">
-        <div className="max-w-[1240px] mx-auto flex items-center justify-end">
+      {/* ── Pesquisa e Contador ── */}
+      <section className="sticky top-[60px] sm:top-[68px] z-30 w-full py-3 px-4 sm:px-6 lg:px-[80px] bg-[#ebdcc2] border-b-2 border-[#121212]/20 shadow-sm backdrop-blur-md">
+        <div className="max-w-[1240px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 text-xs font-extrabold uppercase tracking-widest text-[#6b5e55]">
+            <span>
+              Mostrando {filteredCollaborators.length} de {collaborators.length}{" "}
+              colaboradores
+            </span>
+            {searchQuery && (
+              <button
+                type="button"
+                onClick={() => setSearchQuery("")}
+                className="text-[#dd341f] underline hover:opacity-80 cursor-pointer"
+              >
+                Limpar busca
+              </button>
+            )}
+          </div>
+
           {/* Campo de busca no canto direito */}
           <div className="relative w-full sm:w-[320px]">
             <input
@@ -401,24 +418,8 @@ export function CollaboratorsSection() {
       </section>
 
       {/* ── 3. Grid de Colaboradores ── */}
-      <section className="w-full px-6 lg:px-[80px] py-12 sm:py-16">
-        <div className="max-w-[1240px] mx-auto flex flex-col gap-8">
-          {/* Contador de resultados */}
-          <div className="flex items-center justify-between text-xs font-extrabold uppercase tracking-widest text-[#6b5e55]">
-            <span>
-              Mostrando {filteredCollaborators.length} de {collaborators.length}{" "}
-              colaboradores
-            </span>
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="text-[#dd341f] underline hover:opacity-80"
-              >
-                Limpar busca
-              </button>
-            )}
-          </div>
+      <section className="w-full px-6 lg:px-[80px] py-8 sm:py-10">
+        <div className="max-w-[1240px] mx-auto flex flex-col gap-6">
 
           {/* Grid com fotos redondas e redes sociais */}
           {filteredCollaborators.length > 0 ? (
@@ -466,11 +467,11 @@ export function CollaboratorsSection() {
 
       {/* ── 4. Banner CTA: "Quer colaborar com a Zambô?" ── */}
       <section
-        className="w-full px-6 lg:px-[80px] py-14 border-t-[3px] border-[#1d1b18]"
+        className="w-full px-6 lg:px-[80px] py-10 border-t-[3px] border-[#121212]"
         style={{ background: "#1d1b18" }}
       >
-        <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
-          <div className="flex flex-col gap-2.5 max-w-[620px] text-center md:text-left">
+        <div className="max-w-[1240px] mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex flex-col gap-2 max-w-[620px] text-center md:text-left md:border-l-4 md:border-[#f8ba01] md:pl-5">
             <span
               className="text-xs font-extrabold uppercase tracking-widest text-[#f8ba01]"
               style={{ fontFamily: "'Inter', sans-serif" }}
@@ -481,19 +482,20 @@ export function CollaboratorsSection() {
               className="uppercase tracking-tight text-[#f1e5d1]"
               style={{
                 fontFamily: "'Anton', sans-serif",
-                fontSize: "clamp(26px, 3.5vw, 40px)",
+                fontSize: "clamp(24px, 3.2vw, 36px)",
                 lineHeight: 1.1,
               }}
             >
-              QUER COLABORAR COM A ZAMBÔ?
+              QUER COLABORAR COM A{" "}
+              <span style={{ color: "#f8ba01" }}>ZAMBÔ?</span>
             </h2>
             <p
-              className="text-[#9a8f86]"
+              className="text-[#b5aba1]"
               style={{
                 fontFamily: "'Inter', sans-serif",
                 fontWeight: 500,
-                fontSize: 15,
-                lineHeight: "24px",
+                fontSize: 14.5,
+                lineHeight: "22px",
               }}
             >
               Seja na comunicação, na produção cultural, na tecnologia ou em
@@ -504,11 +506,11 @@ export function CollaboratorsSection() {
 
           <Link
             href="/contato"
-            className="flex items-center gap-3 shrink-0 bg-[#f8ba01] uppercase rounded-[4px] px-6 py-4 hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
+            className="flex items-center gap-3 shrink-0 bg-[#f8ba01] hover:bg-[#ffd043] uppercase rounded-[4px] px-6 py-3.5 hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
             style={{
               fontFamily: "'Anton', sans-serif",
-              fontSize: 16,
-              lineHeight: "24px",
+              fontSize: 15.5,
+              lineHeight: "22px",
               color: "#121212",
               boxShadow: "4px 4px 0px rgba(255,255,255,0.15)",
               border: "2px solid #000",
